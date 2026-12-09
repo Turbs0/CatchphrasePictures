@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial Black', Impact, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at center, #0e2470 0%, #050a24 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  user-select: none;
+}
+
+h1 {
+  font-size: 2.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #ffcc00;
+  text-shadow: 0 4px 0 #996600, 0 8px 20px rgba(0, 0, 0, 0.8);
+  margin-bottom: 6px;
+}
+
+.status {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #93c5fd;
+  margin-bottom: 16px;
+}
+
+.tv-frame {
+  position: relative;
+  height: min(70vh, 600px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 10px;
+  overflow: hidden;
+  border: 6px solid var(--yellow);
+  border-radius: 30px;
+  background: #102d7d;
+  box-shadow:
+    0 0 0 5px #173b9a,
+    0 14px 36px rgba(0, 0, 0, .65),
+    inset 0 0 0 2px rgba(255, 255, 255, .12);
+}
+
+.clue-image {
+  position: absolute;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: cover;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(2, 1fr);
+  overflow: hidden;
+}
+
+.square {
+  cursor: pointer;
+  border: 2px solid #091540;
+  background-color: #1542b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #ffcc00;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.square:hover {
+  filter: brightness(1.18);
+}
+
+.square.hidden {
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+
+.next-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(180deg, #ffd633 0%, #e6a800 100%);
+  color: #091540;
+  border: 3px solid #ffffff;
+  padding: 14px 30px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  display: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.next-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.next-btn:active {
+  transform: translateY(2px);
+}
