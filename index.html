@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catchphrase - 3 Image Reveal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0b132b;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #f5b800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .status {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #cbd5e1;
+    }
+
+    /* Game Board */
+    .board {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border: 6px solid #1c2541;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Your Image */
+    .clue-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* Keeps your full image visible without cropping */
+      display: block;
+    }
+
+    /* Covering Squares Grid (4 columns x 3 rows = 12 squares) */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    .square {
+      background: linear-gradient(145deg, #f5b800, #d49b00);
+      border: 2px solid #785500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #3b2800;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .square.hidden {
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+
+    /* Bottom-Right Next Button */
+    .next-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1db954;
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      display: none; /* Hidden until all squares disappear */
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .next-btn:hover {
+      background: #1ed760;
+    }
+
+    .next-btn:active {
+      transform: translateY(2px);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catchphrase</h1>
+  <div class="status" id="status-text">Image 1 of 3</div>
+
+  <div class="board">
+    <img id="clue-image" class="clue-image" src="" alt="Catchphrase Clue" />
+    <div id="grid-overlay" class="grid-overlay"></div>
+  </div>
+
+  <button id="next-btn" class="next-btn">Next &rarr;</button>
+
+  <script>
+    // 1. Put your 3 image filenames here
+    const images = [
+      "image1.jpg",
+      "image2.jpg",
+      "image3.jpg"
+    ];
+
+    const totalSquares = 12;     // 4x3 grid
+    const revealSpeedMs = 1000;  // 1 square disappears every 1000ms (1 second)
+
+    let currentIndex = 0;
+    let timer = null;
+
+    const clueImage = document.getElementById("clue-image");
+    const gridOverlay = document.getElementById("grid-overlay");
+    const nextBtn = document.getElementById("next-btn");
+    const statusText = document.getElementById("status-text");
+
+    function loadRound(index) {
+      clearInterval(timer);
+
+      // Hide the Next button at the start of the image
+      nextBtn.style.display = "none";
+
+      // Load the current image & update header text
+      clueImage.src = images[index];
+      statusText.textContent = `Image ${index + 1} of ${images.length}`;
+
+      // Build the covering squares
+      gridOverlay.innerHTML = "";
+      for (let i = 1; i <= totalSquares; i++) {
+        const sq = document.createElement("div");
+        sq.className = "square";
+        sq.textContent = i;
+        gridOverlay.appendChild(sq);
+      }
+
+      // Start removing one random square at a time
+      timer = setInterval(() => {
+        const remaining = Array.from(document.querySelectorAll(".square:not(.hidden)"));
+
+        if (remaining.length > 0) {
+          const randomSquare = remaining[Math.floor(Math.random() * remaining.length)];
+          randomSquare.classList.add("hidden");
+
+          // Check if that was the very last square
+          if (remaining.length === 1) {
+            clearInterval(timer);
+            showNextButton();
+          }
+        }
+      }, revealSpeedMs);
+    }
+
+    function showNextButton() {
+      if (currentIndex < images.length - 1) {
+        nextBtn.innerHTML = "Next &rarr;";
+      } else {
+        nextBtn.innerHTML = "Play Again &#8635;";
+      }
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < images.length - 1) {
+        currentIndex++;
+      } else {
+        currentIndex = 0; // Restart from Image 1
+      }
+      loadRound(currentIndex);
+    });
+
+    // Start the game on Image 1
+    loadRound(currentIndex);
+  </script>
+</body>
+</html>
