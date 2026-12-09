@@ -34,13 +34,6 @@ function loadRound(index) {
         idleMusic.play();
       }
 
-      document.addEventListener("click", () => {
-        if (idleMusic.paused) {
-            idleMusic.volume = 0.7;
-            idleMusic.play();
-        }
-      }, { once: true });
-
       const remaining = document.querySelectorAll(".square:not(.hidden)").length;
       if (remaining === 0) {
         statusText.textContent = `Catchphrase ${index + 1} of ${images.length} — Revealed!`;
