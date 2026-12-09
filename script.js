@@ -12,6 +12,8 @@ const gridOverlay = document.getElementById("grid-overlay");
 const nextBtn = document.getElementById("next-btn");
 const statusText = document.getElementById("status-text");
 
+const idleMusic = document.getElementById("idle-music");
+
 function loadRound(index) {
   nextBtn.style.display = "none";
   clueImage.src = images[index];
