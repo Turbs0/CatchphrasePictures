@@ -29,6 +29,11 @@ function loadRound(index) {
       if (square.classList.contains("hidden")) return;
       square.classList.add("hidden");
 
+      if (idleMusic.paused) {
+        idleMusic.volume = 0.3;
+        idleMusic.play();
+      }
+
       const remaining = document.querySelectorAll(".square:not(.hidden)").length;
       if (remaining === 0) {
         statusText.textContent = `Catchphrase ${index + 1} of ${images.length} — Revealed!`;
