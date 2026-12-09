@@ -30,7 +30,7 @@ function loadRound(index) {
       square.classList.add("hidden");
 
       if (idleMusic.paused) {
-        idleMusic.volume = 0.3;
+        idleMusic.volume = 1.3;
         idleMusic.play();
       }
 
