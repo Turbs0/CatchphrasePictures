@@ -4,7 +4,7 @@ const images = [
   "assets/resources/image3.png"
 ];
 
-const totalSquares = 6;
+const totalSquares = 8;
 let currentIndex = 0;
 
 const clueImage = document.getElementById("clue-image");
