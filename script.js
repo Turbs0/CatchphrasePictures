@@ -17,7 +17,7 @@ const idleMusic = document.getElementById("idle-music");
 function loadRound(index) {
   nextBtn.style.display = "none";
   clueImage.src = images[index];
-  statusText.textContent = `Catchphrase ${index + 1} of ${images.length} — Click squares to reveal`;
+  statusText.textContent = "Guess The Object";
 
   gridOverlay.innerHTML = "";
   for (let i = 1; i <= totalSquares; i++) {
@@ -36,7 +36,7 @@ function loadRound(index) {
 
       const remaining = document.querySelectorAll(".square:not(.hidden)").length;
       if (remaining === 0) {
-        statusText.textContent = `Catchphrase ${index + 1} of ${images.length} — Revealed!`;
+        statusText.textContent = "Guess The Object — Revealed!";
         showNextButton();
       }
     });
