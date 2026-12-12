@@ -2,6 +2,7 @@ const images = [
   "assets/resources/image1.png",
   "assets/resources/image2.png",
   "assets/resources/image3.png"
+  "assets/resources/image4.png"
 ];
 
 const totalSquares = 8;
